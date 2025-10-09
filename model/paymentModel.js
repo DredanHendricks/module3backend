@@ -2,6 +2,13 @@
 import { pool } from '../config/Db.js';
 
 export const createPayment = async (paymentData) => {
-    const [result] = await pool.query('INSERT INTO payments SET ?', paymentData);
-    return result.insertId;
+    // Build an INSERT statement from the paymentData object's keys.
+    const keys = Object.keys(paymentData)
+    const values = Object.values(paymentData)
+    const placeholders = keys.map(() => '?').join(', ')
+    const sql = `INSERT INTO payments (${keys.join(', ')}) VALUES (${placeholders})`
+
+    const [result] = await pool.query(sql, values)
+    // adapter returns [{ insertId, affectedRows, rows }]
+    return result.insertId
 };

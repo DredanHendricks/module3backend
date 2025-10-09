@@ -4,7 +4,8 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "db-smoke": "node scripts/db-smoke.js"
   },
   "keywords": [],
   "author": "",
@@ -20,6 +21,8 @@
     "express-session": "^1.18.2",
     "jsonwebtoken": "^9.0.2",
     "mysql2": "^3.14.3",
+    "pg": "^8.11.1",
+  "@supabase/supabase-js": "^3.0.0",
     "nodemailer": "^7.0.5",
     "nodemon": "^3.1.10",
     "passport": "^0.7.0",
